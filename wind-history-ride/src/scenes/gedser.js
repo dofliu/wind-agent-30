@@ -107,6 +107,30 @@ function poly(g, pts, close = true) {
   if (close) g.closePath();
 }
 function spaced(g, str, x, y, sp, align = 'left') {
+  // Poster stills in other languages (tools/poster-panels.mjs): draw the translated label,
+  // letter-spaced, shrunk to the box of the original.
+  const alt = globalThis.__PANEL_TEXT__ && globalThis.__PANEL_TEXT__[str];
+  if (alt) {
+    const [text, grow] = Array.isArray(alt) ? alt : [alt, 1];
+    const box = spacedWidth(g, str, sp) * grow;
+    const nat = spacedWidth(g, text, sp * 0.5);
+    const k = Math.min(1, box / nat);
+    const x0 = align === 'center' ? x - (nat * k) / 2 : align === 'right' ? x - nat * k : x;
+    g.save();
+    g.translate(x0, y);
+    g.scale(k, k);
+    spacedRun(g, text, 0, 0, sp * 0.5, 'left');
+    g.restore();
+    return box;
+  }
+  return spacedRun(g, str, x, y, sp, align);
+}
+function spacedWidth(g, str, sp) {
+  let w = -sp;
+  for (const ch of str) w += g.measureText(ch).width + sp;
+  return w;
+}
+function spacedRun(g, str, x, y, sp, align = 'left') {
   let w = 0;
   const ws = [];
   for (const ch of str) {
