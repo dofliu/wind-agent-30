@@ -10,7 +10,8 @@
     "shot": "node tools/shot.mjs",
     "sheet": "node tools/sheet.mjs",
     "render": "node tools/render.mjs",
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "poster": "node tools/poster.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.24.0"

@@ -68,6 +68,7 @@ node tools/check-audio.mjs                          # 配樂量測（響度、�
 node tools/render-audio.mjs                         # 匯出配樂 out/soundtrack.wav
 node tools/render.mjs --fps 30 --audio out/soundtrack.wav   # 輸出 MP4（需要 ffmpeg）
 node tools/build.mjs                                # dist/ 單檔版 index / gallery / render
+node tools/poster.mjs                               # A0 橫式海報 PDF（中、英文各一）out/poster/
 ```
 
 ---
@@ -87,7 +88,7 @@ wind-history-ride/
 │   ├── kit/               共用工具：確定性亂數與雜訊、靜態烘焙快取、道路、畫框、展牌、字型
 │   ├── scenes/            序章、20 個時代、終章時間軸
 │   └── audio/             程序化 Web Audio 配樂（OfflineAudioContext 合成全片）
-├── tools/                 靜態伺服器、截圖、縮圖總表、MP4 / WAV 輸出、單檔打包
+├── tools/                 靜態伺服器、截圖、縮圖總表、MP4 / WAV 輸出、單檔打包、海報 PDF
 └── SCENE_GUIDE.md         場景模組的介面約定（新增或改寫一站時必讀）
 ```
 
